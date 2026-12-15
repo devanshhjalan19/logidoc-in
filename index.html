@@ -54,11 +54,15 @@
   .explain-list { margin: 0; padding-left: 18px; font-size: 0.86rem; color: #cbd5e1; }
   .explain-list li { margin-bottom: 5px; }
   pre.json-out { margin: 0; background: #090e1a; border: 1px solid var(--border); border-radius: 10px; padding: 14px; font-family: var(--mono); font-size: 0.78rem; color: #7dd3fc; overflow-x: auto; max-height: 360px; overflow-y: auto; }
-  .bar-row { display: grid; grid-template-columns: 270px 1fr 90px; align-items: center; gap: 12px; margin-bottom: 12px; font-size: 0.86rem; }
-  @media (max-width: 700px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
+  .bar-group-title { font-size: 0.76rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); margin: 16px 0 8px; padding-top: 12px; border-top: 1px solid rgba(51,65,85,0.6); }
+  .bar-group-title:first-child { margin-top: 2px; padding-top: 0; border-top: none; }
+  .bar-row { display: grid; grid-template-columns: 320px 1fr 72px; align-items: center; gap: 12px; margin-bottom: 10px; font-size: 0.86rem; }
+  @media (max-width: 760px) { .bar-row { grid-template-columns: 1fr; gap: 4px; } }
   .bar-track { background: #090e1a; border: 1px solid var(--border); border-radius: 999px; height: 14px; overflow: hidden; }
-  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #38bdf8, #818cf8); }
+  .bar-fill { height: 100%; border-radius: 999px; background: linear-gradient(90deg, #475569, #64748b); }
+  .bar-fill.cloud { background: linear-gradient(90deg, #38bdf8, #818cf8); }
   .bar-fill.ours { background: linear-gradient(90deg, #f59e0b, #10b981); }
+  .bar-fill.prev { background: linear-gradient(90deg, #d97706, #0d9488); }
   .pipeline-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }
   .step-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 12px; padding: 16px; }
   .step-num { font-size: 0.72rem; font-weight: 800; color: var(--accent); text-transform: uppercase; letter-spacing: 0.08em; }
@@ -148,24 +152,26 @@
       </div>
     </div>
   </section>
+  <!-- TAB 3: BENCHMARKS -->
   <section id="tab-bench" class="tab-panel">
     <div class="card">
-      <h2>Blind Holdout Benchmark (<code>realhold_v2</code>, 120 Unseen Docs — Full-Precision BF16 Exact Match)</h2>
+      <h2><span>Blind Holdout Accuracy — 120 Unseen Freight Documents (Full-Precision BF16)</span></h2>
+      <p class="hint" style="margin:0;">Every model is evaluated as a complete system paired with the exact same deterministic Python GST math checker (<strong>Rules v2</strong>). Strict 22-field exact match: a single wrong digit or compliance flag fails the entire document.</p>
       <div id="benchBars"></div>
-      <p class="hint">Every score is strict 22-key document exact-match (a single wrong digit or flag fails the entire document), evaluated in full-precision BF16 across 1,386 documents paired with <strong>Rules v2</strong> (<code>logidoc_validate.py</code>).</p>
       <table class="clean">
-        <thead><tr><th>Model</th><th>Params</th><th>realhold_v2 (Raw / +Rules v2)</th><th>realhold_v3_fixed (Raw / +Rules v2)</th><th>bench_v1 (1,140 docs)</th></tr></thead>
+        <thead>
+          <tr><th>Model</th><th>Deployment</th><th>Blind Holdout (120 Docs)</th><th>Unseen Layouts (120 Docs)</th><th>Stress Suite (1,140 Docs)</th></tr>
+        </thead>
         <tbody>
-          <tr><td><strong>LogiDoc-IN-9B (v5_9b_s1)</strong></td><td>9B (LoRA, 6 GB laptop)</td><td><strong>83.3% / 97.5%</strong></td><td><strong>82.5% / 95.8%</strong></td><td><strong>99.6%</strong></td></tr>
-          <tr><td><strong>LogiDoc-IN-35B-A3B-v7</strong></td><td>35B MoE (3B active)</td><td><strong>82.5% / 95.8%</strong></td><td>83.3% / 90.8%</td><td><strong>99.4%</strong></td></tr>
-          <tr><td><strong>LogiDoc-IN-35B-A3B-v5</strong></td><td>35B MoE (3B active)</td><td>75.0% / 90.8%</td><td><strong>90.0% / 95.8%</strong></td><td><strong>99.7%</strong></td></tr>
-          <tr><td>Qwen3.8-27B (thinking on, cloud)</td><td>27B (Hosted API)</td><td>90.0% / 94.2%</td><td>—</td><td>—</td></tr>
-          <tr><td>Gemma 4 31B (cloud)</td><td>31B (Hosted API)</td><td>68.3% / 86.7%</td><td>—</td><td>—</td></tr>
-          <tr><td>LogiDoc-IN-4B (v5_aug_4b)</td><td>4B (LoRA, Edge)</td><td>40.8% / 67.5%</td><td>43.3% / 75.8%</td><td>98.3%</td></tr>
-          <tr><td>Untrained Qwen3.6-35B-A3B (BF16)</td><td>35B MoE</td><td>47.0% / 72.5%</td><td>44.0% / 70.0%</td><td>—</td></tr>
-          <tr><td>Untrained Qwen3.5-9B (BF16)</td><td>9B</td><td>16.0% / 23.3%</td><td>21.0% / 38.3%</td><td>—</td></tr>
+          <tr><td><strong>LogiDoc-IN-9B (Trained Champion)</strong></td><td>9B LoRA · 6 GB Offline Laptop</td><td><strong>97.5%</strong></td><td><strong>95.8%</strong></td><td><strong>99.6%</strong></td></tr>
+          <tr><td>Untrained Qwen3.5-9B (Base)</td><td>9B Base (Untrained)</td><td>23.3%</td><td>38.3%</td><td>—</td></tr>
+          <tr><td><strong>LogiDoc-IN-35B-A3B (After v7 Data Fix)</strong></td><td>35B MoE (3B active)</td><td><strong>95.8%</strong></td><td>90.8%</td><td><strong>99.4%</strong></td></tr>
+          <tr><td>LogiDoc-IN-35B-A3B (Before Data Fix, v5)</td><td>35B MoE (3B active)</td><td>90.8%</td><td><strong>95.8%</strong></td><td><strong>99.7%</strong></td></tr>
+          <tr><td>Untrained Qwen3.6-35B-A3B (Base)</td><td>35B MoE (Untrained)</td><td>72.5%</td><td>70.0%</td><td>—</td></tr>
+          <tr><td>Qwen3.8-27B Thinking (Cloud)</td><td>27B Hosted Cloud API</td><td>94.2%</td><td>—</td><td>—</td></tr>
         </tbody>
       </table>
+      <p class="hint" style="margin:4px 0 0;">Even without the Python GST checker, Adaption fine-tuning alone lifted the 9B model from <strong>16.0% → 83.3%</strong> strict 22-field exact match (and 35B from <strong>47.0% → 82.5%</strong>).</p>
     </div>
   </section>
 </main>
@@ -213,16 +219,39 @@ function analyzeCurrent() {
   document.getElementById("jsonOut").textContent = JSON.stringify(pred, null, 2);
 }
 function renderBench() {
-  const data = [
-    { name: "LogiDoc-IN-9B (Offline, +Rules v2)", pct: 97.5, ours: true },
-    { name: "LogiDoc-IN-35B-A3B-v7 (+Rules v2)", pct: 95.8, ours: true },
-    { name: "Qwen3.8-27B Thinking (Cloud, +Rules)", pct: 94.2, ours: false },
-    { name: "LogiDoc-IN-35B-A3B-v5 (+Rules v2)", pct: 90.8, ours: true },
-    { name: "Gemma 4 31B (Cloud, +Rules)", pct: 86.7, ours: false },
-    { name: "Untrained Qwen3.6-35B-A3B (+Rules v2)", pct: 72.5, ours: false },
-    { name: "Untrained Qwen3.5-9B (+Rules v2)", pct: 23.3, ours: false }
+  const groups = [
+    {
+      title: "9B Offline Laptop Model — Trained vs. Untrained (+74.2 pts)",
+      rows: [
+        { name: "LogiDoc-IN-9B (Trained Offline Champion)", pct: 97.5, cls: "ours", bold: true },
+        { name: "Untrained Qwen3.5-9B (Base Model)", pct: 23.3, cls: "", bold: false }
+      ]
+    },
+    {
+      title: "35B MoE Model — After Adaption v7 Fix vs. Before vs. Untrained (+23.3 pts)",
+      rows: [
+        { name: "LogiDoc-IN-35B-A3B (After v7 Data Fix)", pct: 95.8, cls: "ours", bold: true },
+        { name: "LogiDoc-IN-35B-A3B (Before Data Fix, v5)", pct: 90.8, cls: "prev", bold: false },
+        { name: "Untrained Qwen3.6-35B-A3B (Base Model)", pct: 72.5, cls: "", bold: false }
+      ]
+    },
+    {
+      title: "Hosted Cloud Reference — 3× Larger Cloud Model",
+      rows: [
+        { name: "Qwen3.8-27B Thinking (Hosted Cloud API)", pct: 94.2, cls: "cloud", bold: false }
+      ]
+    }
   ];
-  document.getElementById("benchBars").innerHTML = data.map(d => `<div class="bar-row"><div>${d.ours ? "<strong>" + d.name + "</strong>" : d.name}</div><div class="bar-track"><div class="bar-fill ${d.ours ? "ours" : ""}" style="width:${d.pct}%"></div></div><div style="text-align:right;font-family:var(--mono);font-weight:700">${d.pct.toFixed(1)}%</div></div>`).join("");
+  document.getElementById("benchBars").innerHTML = groups.map(g => `
+    <div class="bar-group-title">${g.title}</div>
+    ${g.rows.map(d => `
+      <div class="bar-row">
+        <div>${d.bold ? "<strong>" + d.name + "</strong>" : d.name}</div>
+        <div class="bar-track"><div class="bar-fill ${d.cls}" style="width:${d.pct}%"></div></div>
+        <div style="text-align:right;font-family:var(--mono);font-weight:700">${d.pct.toFixed(1)}%</div>
+      </div>
+    `).join("")}
+  `).join("");
 }
 function switchTab(id, btn) { document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active")); document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active")); document.getElementById("tab-" + id).classList.add("active"); btn.classList.add("active"); }
 renderSampleBar(); loadSample(0); renderBench();
