@@ -120,104 +120,111 @@
 </head>
 <body>
 <header>
-  <div class="header-inner">
-    <div class="brand">
-      <h1>LogiDoc-IN <span class="pill">Offline Edge AI + Rules v2</span></h1>
-      <p>Indian road-freight document extraction (22-key JSON) &amp; 7 deterministic GST / E-Way-Bill compliance checks</p>
+  <div class="container">
+    <div class="eyebrow">Adaption × HackCulture · Adaptive Intelligence Challenge</div>
+    <div class="hero-top">
+      <div>
+        <h1 class="hero-title">LogiDoc-IN</h1>
+        <p class="hero-sub">Offline Indian road-freight document intelligence and deterministic GST compliance verification — turning messy lorry receipts, freight bills, and hire invoices into strict 22-field JSON.</p>
+      </div>
+      <div class="header-links">
+        <a class="ext-link" href="https://github.com/devanshhjalan19/logidoc-in" target="_blank" rel="noopener">GitHub Repo &amp; Weights ↗</a>
+      </div>
     </div>
-    <div class="kpi-strip">
-      <div class="kpi"><div class="val">97.5%</div><div class="lbl">Blind Exact Match (+Rules v2)</div></div>
-      <div class="kpi"><div class="val">+74.2 pts</div><div class="lbl">Lift Over Base 9B (BF16)</div></div>
-      <div class="kpi"><div class="val">1,386</div><div class="lbl">BF16 Verified Test Docs</div></div>
-      <div class="kpi"><div class="val">6 GB GPU</div><div class="lbl">100% Offline Laptop</div></div>
+    <div class="metrics-strip">
+      <div class="metric-item"><div class="metric-val accent">97.5%</div><div class="metric-lbl">Blind Exact Match (Offline 9B)</div></div>
+      <div class="metric-item"><div class="metric-val">+74.2 pts</div><div class="metric-lbl">Lift Over Untrained Base</div></div>
+      <div class="metric-item"><div class="metric-val">1,386</div><div class="metric-lbl">Full-Precision Verified Docs</div></div>
+      <div class="metric-item"><div class="metric-val">6 GB GPU</div><div class="metric-lbl">100% Offline Laptop Ready</div></div>
     </div>
+    <nav class="tabs" role="tablist">
+      <button class="active" onclick="switchTab('demo', this)">Live Document Analyzer</button>
+      <button onclick="switchTab('pipeline', this)">Adaption Training Loop</button>
+      <button onclick="switchTab('bench', this)">Benchmarks</button>
+    </nav>
   </div>
 </header>
-<nav class="tabs">
-  <button class="active" onclick="switchTab('demo', this)">Live Document Analyzer</button>
-  <button onclick="switchTab('pipeline', this)">Adaption Visualize → Expand → AutoScientist</button>
-  <button onclick="switchTab('bench', this)">Full-Precision BF16 Benchmarks</button>
-</nav>
 <main>
-  <section id="tab-demo" class="tab-panel active">
-    <div class="sample-bar" id="sampleBar"></div>
-    <div class="grid-2">
-      <div class="card">
-        <h2><span>OCR Document Input</span><span class="hint">Try editing a GSTIN digit or tax amount!</span></h2>
-        <textarea id="docInput"></textarea>
-        <div class="action-row">
-          <span class="hint">Runs live deterministic GSTIN mod-36, RTO, E-Way-Bill &amp; GST math checks (Rules v2) in your browser.</span>
-          <button class="btn-primary" onclick="analyzeCurrent()">Analyze &amp; Validate</button>
-        </div>
+  <div class="container">
+    <section id="tab-demo" class="tab-panel active">
+      <div class="sample-header">
+        <span class="section-kicker">Select a Synthetic Freight Document</span>
+        <span class="card-note">Edit any GSTIN digit or tax figure below to test live validation</span>
       </div>
-      <div class="card">
-        <h2><span>LogiDoc-IN Output + Compliance Audit</span><span class="hint" id="latencyTag"></span></h2>
-        <div id="statusBanner" class="status-banner OK">
-          <div>
-            <strong id="docTypeTitle">FREIGHT INVOICE</strong>
-            <div class="hint" id="statusSub">All 7 GST &amp; E-Way-Bill rules passed</div>
+      <div class="sample-bar" id="sampleBar"></div>
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">OCR Document Input</h2><span class="card-note">100% synthetic sample</span></div>
+          <textarea id="docInput" spellcheck="false"></textarea>
+          <div class="action-row">
+            <span class="card-note">Checks GSTIN mod-36, RTO vehicle code, ₹50k E-Way Bill &amp; GST math.</span>
+            <button class="btn-primary" onclick="analyzeCurrent()">Analyze &amp; Validate</button>
           </div>
-          <span id="statusBadge" class="badge OK">OK</span>
         </div>
-        <div id="issueChips" class="issue-chips"></div>
-        <ul id="explainList" class="explain-list"></ul>
-        <pre id="jsonOut" class="json-out"></pre>
+        <div class="card">
+          <div class="card-head"><h2 class="card-title">Extraction &amp; Compliance Audit</h2><span class="card-note" id="latencyTag"></span></div>
+          <div id="statusBanner" class="status-banner OK">
+            <div><strong id="docTypeTitle">FREIGHT INVOICE</strong><div class="hint" id="statusSub">All 7 GST &amp; E-Way-Bill checks passed</div></div>
+            <span id="statusBadge" class="badge OK">OK</span>
+          </div>
+          <div id="issueChips" class="issue-chips"></div>
+          <ul id="explainList" class="explain-list"></ul>
+          <pre id="jsonOut" class="json-out"></pre>
+        </div>
       </div>
-    </div>
-  </section>
-  <section id="tab-pipeline" class="tab-panel">
-    <div class="card">
-      <h2>End-to-End Adaption Labs Loop (Before → Diagnose → Fix → Verify)</h2>
+    </section>
+    <section id="tab-pipeline" class="tab-panel">
+      <div class="section-intro">
+        <h2>Diagnose, Rebalance, Verify, Fine-Tune</h2>
+        <p>Every model improvement followed a measurable data-centric loop on Adaption Labs — auditing synthetic freight data with Visualize, fixing coverage gaps with Expand, and training schema-strict LoRA adapters with AutoScientist.</p>
+      </div>
       <div class="pipeline-grid">
         <div class="step-card">
-          <div class="step-num">Step 1 · Adaption Visualize (Before)</div>
-          <h3>Diagnosed Two Hidden Blind Spots</h3>
-          <p>Chart #1 revealed <strong>hire_invoice</strong> was only <strong>14%</strong> of <code>v5_train</code> (697/5,000 sampled). Chart #2 uncovered <strong>INVALID_GSTIN_TRANSPORTER</strong> appeared only 105 times vs. ~475 each for consignor/consignee (4.5× gap).</p>
-          <a class="chart-link" href="https://adaptionlabs.ai/app/chat/visualize/e728a17d-3c01-43b3-b96e-3be59d40b241" target="_blank">View Chart #1 ↗</a>
-          <a class="chart-link" href="https://adaptionlabs.ai/app/chat/visualize/77006d53-2f3d-4f7d-995b-e35c28bb6776" target="_blank">View Chart #2 ↗</a>
+          <div><div class="step-num">01 · Adaption Visualize (Before)</div><h3>Diagnosed Two Hidden Blind Spots</h3><p>Visualizing the initial 16,100-row dataset surfaced two clear imbalances: equipment hire invoices made up only <strong>14%</strong> of training examples, and invalid transporter GSTIN traps were <strong>4.5× underrepresented</strong> compared to consignor and consignee errors.</p></div>
+          <div class="chart-links">
+            <a class="chart-link" href="https://adaptionlabs.ai/app/chat/visualize/e728a17d-3c01-43b3-b96e-3be59d40b241" target="_blank" rel="noopener">Dataset Mix Chart ↗</a>
+            <a class="chart-link" href="https://adaptionlabs.ai/app/chat/visualize/77006d53-2f3d-4f7d-995b-e35c28bb6776" target="_blank" rel="noopener">Error Balance Chart ↗</a>
+          </div>
         </div>
         <div class="step-card">
-          <div class="step-num">Step 2 · Adaption Expand</div>
-          <h3>Multilingual &amp; Targeted Expansion</h3>
-          <p>Expanded <code>v5_train</code> (16,100 → <strong>22,928 rows</strong>: +2k Same Task, +10% Hindi, +10% Marathi, +10% India-English) and engineered <code>v7_complete_sft</code> (13,599 → <strong>14,549 rows</strong> via Adaption Expand) fixing both blind spots with 0% schema corruption.</p>
+          <div><div class="step-num">02 · Adaption Expand</div><h3>Multilingual &amp; Targeted Data Expansion</h3><p>Expanded training coverage across Hindi, Marathi, and India-English freight phrasing while generating targeted equipment-hire and transporter-GSTIN edge cases — preserving <strong>100% valid 22-field JSON</strong> across every expanded row.</p></div>
         </div>
         <div class="step-card">
-          <div class="step-num">Step 3 · Adaption Visualize (After)</div>
-          <h3>Verified Rebalancing in v7</h3>
-          <p>Chart #3 confirmed <strong>hire_invoice</strong> rose from <strong>14% → 31%</strong> and <strong>INVALID_GSTIN_TRANSPORTER</strong> jumped <strong>3×+</strong> (105 → ~320 per 5k sample), closing both data gaps before AutoScientist training.</p>
-          <a class="chart-link" href="https://adaptionlabs.ai/app/chat/visualize/4b5e158c-f093-4d86-bb2f-6938f2839b0d" target="_blank">View Chart #3 ↗</a>
+          <div><div class="step-num">03 · Adaption Visualize (After)</div><h3>Verified Rebalancing Before Training</h3><p>A second Visualize pass confirmed the fix before spending compute: equipment hire bills rose from <strong>14% → 31%</strong> and invalid transporter GSTIN coverage increased by more than <strong>3×</strong>.</p></div>
+          <div class="chart-links"><a class="chart-link" href="https://adaptionlabs.ai/app/chat/visualize/4b5e158c-f093-4d86-bb2f-6938f2839b0d" target="_blank" rel="noopener">Rebalanced Chart ↗</a></div>
         </div>
         <div class="step-card">
-          <div class="step-num">Step 4 · AutoScientist LoRA + Rules v2</div>
-          <h3>+5.0 Pt Blind Jump &amp; 97.5% Offline Peak</h3>
-          <p>Trained with <code>Same Domains = 0</code> &amp; <code>Other Domains = 0</code> to protect our strict 22-key JSON schema. <code>LogiDoc-IN-35B-A3B-v7</code> jumped <strong>+5.0 pts</strong> on blind <code>realhold_v2</code> (90.8% → <strong>95.8%</strong>, 100% issue F1), while <code>LogiDoc-IN-9B</code> hit <strong>97.5%</strong> offline.</p>
+          <div><div class="step-num">04 · AutoScientist + GST Validator</div><h3>+5.0 Pt Rebalance Gain &amp; 97.5% Offline Peak</h3><p>Trained focused LoRA adapters without generic domain dilution, then paired them with a zero-dependency Python GST validator. The rebalanced 35B model jumped <strong>+5.0 pts</strong> on unseen bills (90.8% → <strong>95.8%</strong>), while the compact 9B laptop model reached <strong>97.5%</strong> offline.</p></div>
         </div>
       </div>
-    </div>
-  </section>
-  <!-- TAB 3: BENCHMARKS -->
-  <section id="tab-bench" class="tab-panel">
-    <div class="card">
-      <h2><span>Blind Holdout Accuracy — 120 Unseen Freight Documents (Full-Precision BF16)</span></h2>
-      <p class="hint" style="margin:0;">Every model is evaluated as a complete system paired with the exact same deterministic Python GST math checker (<strong>Rules v2</strong>). Strict 22-field exact match: a single wrong digit or compliance flag fails the entire document.</p>
-      <div id="benchBars"></div>
-      <table class="clean">
-        <thead>
-          <tr><th>Model</th><th>Deployment</th><th>Blind Holdout (120 Docs)</th><th>Unseen Layouts (120 Docs)</th><th>Stress Suite (1,140 Docs)</th></tr>
-        </thead>
-        <tbody>
-          <tr><td><strong>LogiDoc-IN-9B (Trained Champion)</strong></td><td>9B LoRA · 6 GB Offline Laptop</td><td><strong>97.5%</strong></td><td><strong>95.8%</strong></td><td><strong>99.6%</strong></td></tr>
-          <tr><td>Untrained Qwen3.5-9B (Base)</td><td>9B Base (Untrained)</td><td>23.3%</td><td>38.3%</td><td>—</td></tr>
-          <tr><td><strong>LogiDoc-IN-35B-A3B (After v7 Data Fix)</strong></td><td>35B MoE (3B active)</td><td><strong>95.8%</strong></td><td>90.8%</td><td><strong>99.4%</strong></td></tr>
-          <tr><td>LogiDoc-IN-35B-A3B (Before Data Fix, v5)</td><td>35B MoE (3B active)</td><td>90.8%</td><td><strong>95.8%</strong></td><td><strong>99.7%</strong></td></tr>
-          <tr><td>Untrained Qwen3.6-35B-A3B (Base)</td><td>35B MoE (Untrained)</td><td>72.5%</td><td>70.0%</td><td>—</td></tr>
-          <tr><td>Qwen3.8-27B Thinking (Cloud)</td><td>27B Hosted Cloud API</td><td>94.2%</td><td>—</td><td>—</td></tr>
-        </tbody>
-      </table>
-      <p class="hint" style="margin:4px 0 0;">Even without the Python GST checker, Adaption fine-tuning alone lifted the 9B model from <strong>16.0% → 83.3%</strong> strict 22-field exact match (and 35B from <strong>47.0% → 82.5%</strong>).</p>
-    </div>
-  </section>
+    </section>
+    <section id="tab-bench" class="tab-panel">
+      <div class="section-intro">
+        <h2>Blind Holdout Benchmarks</h2>
+        <p>Evaluated on <strong>120 unseen Indian freight documents</strong> in full precision (BF16). Every model is paired with the exact same deterministic GST compliance validator; a single wrong digit or compliance flag fails the entire document.</p>
+      </div>
+      <div class="bench-card">
+        <div id="benchBars"></div>
+        <div class="table-wrap">
+          <div class="table-caption">Complete Evaluation Summary (1,386 Full-Precision Test Documents)</div>
+          <table class="clean">
+            <thead><tr><th>Model</th><th>Deployment</th><th class="num">Blind Holdout (120)</th><th class="num">Unseen Layouts (120)</th><th class="num">Stress Suite (1,140)</th></tr></thead>
+            <tbody>
+              <tr class="highlight"><td>LogiDoc-IN 9B (Fine-Tuned Champion)</td><td>6 GB Offline Laptop</td><td class="num">97.5%</td><td class="num">95.8%</td><td class="num">99.6%</td></tr>
+              <tr class="muted"><td>Qwen3.5-9B (Untrained Base)</td><td>Untrained Baseline</td><td class="num">23.3%</td><td class="num">38.3%</td><td class="num">—</td></tr>
+              <tr class="highlight"><td>LogiDoc-IN 35B (After Data Rebalance)</td><td>35B MoE (3B Active)</td><td class="num">95.8%</td><td class="num">90.8%</td><td class="num">99.4%</td></tr>
+              <tr><td>LogiDoc-IN 35B (Initial Fine-Tuning)</td><td>35B MoE (3B Active)</td><td class="num">90.8%</td><td class="num">95.8%</td><td class="num">99.7%</td></tr>
+              <tr class="muted"><td>Qwen3.6-35B (Untrained Base)</td><td>Untrained Baseline</td><td class="num">72.5%</td><td class="num">70.0%</td><td class="num">—</td></tr>
+              <tr><td>Qwen3.8-27B Thinking (Cloud Reference)</td><td>Hosted Cloud API</td><td class="num">94.2%</td><td class="num">—</td><td class="num">—</td></tr>
+            </tbody>
+          </table>
+          <p class="footnote">Even without the deterministic GST validator, Adaption fine-tuning alone lifted the 9B model from <strong>16.0% → 83.3%</strong> strict 22-field exact match (and the 35B model from <strong>47.0% → 82.5%</strong>).</p>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
+<footer><div class="container footer-inner"><span>LogiDoc-IN · 100% synthetic benchmarks &amp; zero private customer data</span><span>Built with Adaption Labs (Visualize · Expand · AutoScientist)</span></div></footer>
 <script>
 const CH = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZ";
 const RTO = new Set(["OD","JH","WB","CG","MH","KA","TN","GJ","DL","UP","BR","HR","RJ","MP","TS","AP","PB","AS","KL"]);
@@ -263,38 +270,20 @@ function analyzeCurrent() {
 }
 function renderBench() {
   const groups = [
-    {
-      title: "9B Offline Laptop Model — Trained vs. Untrained (+74.2 pts)",
-      rows: [
-        { name: "LogiDoc-IN-9B (Trained Offline Champion)", pct: 97.5, cls: "ours", bold: true },
-        { name: "Untrained Qwen3.5-9B (Base Model)", pct: 23.3, cls: "", bold: false }
-      ]
-    },
-    {
-      title: "35B MoE Model — After Adaption v7 Fix vs. Before vs. Untrained (+23.3 pts)",
-      rows: [
-        { name: "LogiDoc-IN-35B-A3B (After v7 Data Fix)", pct: 95.8, cls: "ours", bold: true },
-        { name: "LogiDoc-IN-35B-A3B (Before Data Fix, v5)", pct: 90.8, cls: "prev", bold: false },
-        { name: "Untrained Qwen3.6-35B-A3B (Base Model)", pct: 72.5, cls: "", bold: false }
-      ]
-    },
-    {
-      title: "Hosted Cloud Reference — 3× Larger Cloud Model",
-      rows: [
-        { name: "Qwen3.8-27B Thinking (Hosted Cloud API)", pct: 94.2, cls: "cloud", bold: false }
-      ]
-    }
+    { title: "9B Offline Laptop Model — Fine-Tuned vs. Untrained", delta: "+74.2 pts", neutral: false, rows: [
+      { name: "LogiDoc-IN 9B (Fine-Tuned Champion)", pct: 97.5, cls: "champion", strong: true },
+      { name: "Qwen3.5-9B (Untrained Base)", pct: 23.3, cls: "", strong: false }
+    ]},
+    { title: "35B MoE Model — After Data Rebalance vs. Initial vs. Untrained", delta: "+23.3 pts total · +5.0 pts rebalance", neutral: false, rows: [
+      { name: "LogiDoc-IN 35B (After Adaption Data Rebalance)", pct: 95.8, cls: "champion", strong: true },
+      { name: "LogiDoc-IN 35B (Initial Fine-Tuning)", pct: 90.8, cls: "prior", strong: false },
+      { name: "Qwen3.6-35B (Untrained Base)", pct: 72.5, cls: "", strong: false }
+    ]},
+    { title: "Hosted Cloud Reference — 3× Larger Model", delta: "Beaten offline by 9B", neutral: true, rows: [
+      { name: "Qwen3.8-27B Thinking (Hosted Cloud API)", pct: 94.2, cls: "cloud", strong: false }
+    ]}
   ];
-  document.getElementById("benchBars").innerHTML = groups.map(g => `
-    <div class="bar-group-title">${g.title}</div>
-    ${g.rows.map(d => `
-      <div class="bar-row">
-        <div>${d.bold ? "<strong>" + d.name + "</strong>" : d.name}</div>
-        <div class="bar-track"><div class="bar-fill ${d.cls}" style="width:${d.pct}%"></div></div>
-        <div style="text-align:right;font-family:var(--mono);font-weight:700">${d.pct.toFixed(1)}%</div>
-      </div>
-    `).join("")}
-  `).join("");
+  document.getElementById("benchBars").innerHTML = groups.map(g => `<div class="bench-group"><div class="bench-group-head"><span class="bench-group-title">${g.title}</span><span class="delta-tag ${g.neutral ? "neutral" : ""}">${g.delta}</span></div>${g.rows.map(d => `<div class="bar-row"><div class="bar-label ${d.strong ? "strong" : ""}">${d.name}</div><div class="bar-track"><div class="bar-fill ${d.cls}" style="width:${d.pct}%"></div></div><div class="bar-pct ${d.strong ? "strong" : ""}">${d.pct.toFixed(1)}%</div></div>`).join("")}</div>`).join("");
 }
 function switchTab(id, btn) { document.querySelectorAll(".tab-panel").forEach(p => p.classList.remove("active")); document.querySelectorAll("nav.tabs button").forEach(b => b.classList.remove("active")); document.getElementById("tab-" + id).classList.add("active"); btn.classList.add("active"); }
 renderSampleBar(); loadSample(0); renderBench();
